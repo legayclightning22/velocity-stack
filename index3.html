@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XCD Industries // High-Velocity Aero-Acoustic Dynamics</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#ff1e38',
+                            crimson: '#dc2626',
+                            darkRed: '#880815',
+                            neonRed: '#ff2d55',
+                            carbon: '#0a0a0c',
+                            carbonLight: '#141419',
+                            titanium: '#24242e',
+                            gold: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Chakra Petch', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(255, 30, 56, 0.4)' },
+                            '100%': { boxShadow: '0 0 35px rgba(255, 30, 56, 0.9)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & GSAP -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .text-glow-red {
+            text-shadow: 0 0 20px rgba(255, 30, 56, 0.7), 0 0 40px rgba(255, 30, 56, 0.3);
+        }
+        .border-glow-red {
+            box-shadow: 0 0 15px rgba(255, 30, 56, 0.3);
+        }
+        .grid-bg {
+            background-image: linear-gradient(to right, rgba(255, 30, 56, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 30, 56, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .glass-panel {
+            background: rgba(18, 18, 24, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 30, 56, 0.2);
+        }
+        .clip-tech {
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff1e38;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- TOP TELEMETRY STATUS BAR -->
+    <div class="bg-brand-carbon text-gray-400 text-xs py-1.5 px-4 border-b border-brand-red/20 flex justify-between items-center font-mono z-50 relative">
+        <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span> <strong class="text-white">XCD DYNAMICS LABS</strong> [ONLINE]</span>
+            <span class="hidden md:inline text-gray-500">|</span>
+            <span class="hidden md:inline text-brand-red font-semibold">⚡ DYNO ACCURACY: ±0.05 WHP</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <span class="text-gray-300 hidden lg:inline"><i class="fa-solid fa-truck-fast text-brand-red mr-1"></i> EXPRESS WORLDWIDE SHIPPING AVAILABLE</span>
+            <a href="https://wa.me/919741523704?text=Hi%20XCD%20Industries,%20I%20want%20to%20order%20a%20Velocity%20Stack%20for%20my%20motorcycle!" target="_blank" class="text-brand-red hover:text-white font-bold transition flex items-center gap-1">
+                <i class="fa-brands fa-whatsapp text-sm"></i> DIRECT WHATSAPP ORDER
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN LOGO-LESS NAVIGATION HEADER -->
+    <nav class="sticky top-0 z-40 bg-brand-carbon/90 backdrop-blur-md border-b border-brand-red/30 px-4 lg:px-8 py-3.5 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <a href="#" class="font-tech text-xl lg:text-2xl font-black tracking-widest text-white hover:text-brand-red transition flex items-center gap-2">
+                <span class="text-brand-red font-mono">&gt;//</span> XCD <span class="text-brand-red">INDUSTRIES</span>
+            </a>
+            <span class="text-xs font-mono text-gray-400 bg-brand-titanium/80 px-2.5 py-1 rounded border border-brand-red/30 hidden sm:inline-block">AERO-ACOUSTIC DYNAMICS</span>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-8 font-tech text-sm font-semibold tracking-wider">
+            <a href="#models" class="hover:text-brand-red transition-colors flex items-center gap-1.5"><i class="fa-solid fa-motorcycle text-brand-red text-xs"></i> PLATFORMS</a>
+            <a href="#gains" class="hover:text-brand-red transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-brand-red text-xs"></i> DYNO DATA</a>
+            <a href="#tuner" class="hover:text-brand-red transition-colors flex items-center gap-1.5"><i class="fa-solid fa-sliders text-brand-red text-xs"></i> ACOUSTIC TUNER</a>
+            <a href="#telemetry" class="hover:text-brand-red transition-colors flex items-center gap-1.5"><i class="fa-solid fa-satellite text-brand-red text-xs"></i> TELEMETRY</a>
+            <a href="#contact" class="hover:text-brand-red transition-colors flex items-center gap-1.5"><i class="fa-solid fa-headset text-brand-red text-xs"></i> CONTACT</a>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <a href="https://wa.me/919741523704?text=Hi%20XCD%20Industries,%20I%20want%20to%20consult%20regarding%20a%20velocity%20stack." target="_blank" class="bg-gradient-to-r from-brand-red to-brand-crimson hover:from-brand-neonRed hover:to-brand-red text-white font-tech font-bold px-4 py-2 text-xs uppercase rounded tracking-wider transition-all duration-300 shadow-lg shadow-brand-red/40 flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Order Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- EYE-CATCHING HERO HEADER WITH RED GRADIENTS & TAGLINE -->
+    <header class="relative bg-gradient-to-b from-brand-darkRed/40 via-brand-carbon to-brand-carbon py-12 lg:py-16 px-4 border-b border-brand-red/30 grid-bg overflow-hidden">
+        <!-- Ambient Red Glow Spheres -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-red/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-72 h-72 bg-brand-red/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-red/20 border border-brand-red/50 text-brand-red text-xs font-mono font-bold mb-4 tracking-widest uppercase animate-pulse">
+                <i class="fa-solid fa-fire-flame-curved"></i> NEXT-GEN INTAKE MANIFOLD VELOCITY STACKS
+            </div>
+            
+            <h1 class="font-tech text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white mb-4">
+                FORCE VELOCITY. <br class="hidden sm:inline"><span class="bg-gradient-to-r from-brand-red via-brand-neonRed to-white bg-clip-text text-transparent text-glow-red">UNLEASH RAW HORSEPOWER.</span>
+            </h1>
+            
+            <p class="max-w-3xl mx-auto font-sans text-gray-300 text-base sm:text-lg lg:text-xl font-medium mb-8 leading-relaxed">
+                Factory airboxes choked your engine for noise compliance. We calculated the exact <strong class="text-white">Helmholtz acoustic frequencies</strong> to force-feed pressurized high-velocity air directly into your throttle body.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 text-xs font-mono font-semibold">
+                <span class="bg-brand-carbonLight border border-brand-red/30 px-3 py-1.5 rounded text-gray-300"><i class="fa-solid fa-gauge-high text-brand-red mr-1.5"></i> UP TO +7.8 WHP DYNO GAIN</span>
+                <span class="bg-brand-carbonLight border border-brand-red/30 px-3 py-1.5 rounded text-gray-300"><i class="fa-solid fa-wind text-brand-red mr-1.5"></i> +24.2 KM/H GPS TOP SPEED</span>
+                <span class="bg-brand-carbonLight border border-brand-red/30 px-3 py-1.5 rounded text-gray-300"><i class="fa-solid fa-bolt text-brand-red mr-1.5"></i> INSTANT THROTTLE SNAP</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KEYNOTE SLIDER SECTION (FASTER & CLEARER BIKE IDENTIFIERS) -->
+    <section id="models" class="py-12 bg-brand-carbon relative border-b border-brand-red/20">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-brand-red/20">
+                <div>
+                    <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase">// FEATURED MOTORCYCLE PLATFORMS</span>
+                    <h2 class="font-tech text-3xl lg:text-4xl font-extrabold text-white mt-1">ENGINEERED FOR SUPREMACY</h2>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center space-x-2 font-mono text-xs">
+                    <span class="text-gray-400">SLIDE SPEED: <strong class="text-brand-red">2.8s FAST-SYNC</strong></span>
+                    <div class="flex space-x-1 ml-4">
+                        <button id="slider-prev" class="w-9 h-9 rounded bg-brand-titanium hover:bg-brand-red text-white flex items-center gap-0 justify-center transition border border-brand-red/30"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <button id="slider-next" class="w-9 h-9 rounded bg-brand-titanium hover:bg-brand-red text-white flex items-center gap-0 justify-center transition border border-brand-red/30"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDER CONTAINER -->
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-brand-titanium/50 to-brand-carbon border border-brand-red/40 shadow-2xl">
+                
+                <!-- PROGRESS BAR TOP -->
+                <div class="w-full bg-brand-carbonLight h-1.5 relative overflow-hidden">
+                    <div id="slider-progress" class="h-full bg-gradient-to-r from-brand-crimson via-brand-red to-white w-0 transition-all duration-100 ease-linear"></div>
+                </div>
+
+                <!-- SLIDES WRAPPER -->
+                <div id="slider-wrapper" class="relative min-h-[520px] sm:min-h-[460px] flex transition-transform duration-500 ease-out">
+                    
+                    <!-- SLIDE 1: APRILIA RS 457 -->
+                    <div class="slide-item w-full flex-shrink-0 p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- HUGE UNMISTAKABLE BIKE BADGE -->
+                            <div class="inline-flex items-center gap-3 bg-brand-red text-white px-4 py-2 rounded-md font-tech font-black text-lg lg:text-xl tracking-wider shadow-lg shadow-brand-red/50">
+                                <i class="fa-solid fa-flag-checkered"></i> APRILIA RS 457
+                            </div>
+                            
+                            <h3 class="font-tech text-3xl sm:text-5xl font-extrabold uppercase text-white leading-tight">
+                                OBLITERATE OEM CHOKE. <br><span class="text-brand-red">FULL TUNED +7.8 WHP.</span>
+                            </h3>
+
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                The factory parallel-twin intake suffers from severe high-RPM resonant stalling above 8,800 RPM. The XCD RS 457 Stack equalizes cylinder cylinder fill to 99.8%, unlocking immense acceleration.
+                            </p>
+
+                            <!-- STAGE PERFORMANCE STATS GRID -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STOCK STACK ONLY</span>
+                                    <strong class="text-emerald-400 text-base font-bold">+4.2 WHP</strong>
+                                    <span class="text-gray-500 block text-[10px]">Bolt & Play</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STAGE 2 FULL TUNED</span>
+                                    <strong class="text-brand-red text-base font-bold">+7.8 WHP</strong>
+                                    <span class="text-gray-500 block text-[10px]">Stack + ECU + Filter</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30 col-span-2 sm:col-span-1">
+                                    <span class="text-gray-400 block text-[10px]">100-160 KM/H</span>
+                                    <strong class="text-white text-base font-bold">7.41s (-1.53s)</strong>
+                                    <span class="text-gray-500 block text-[10px]">Satellite Verified</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap gap-4">
+                                <a href="https://wa.me/919741523704?text=Hi!%20I%20want%20to%20order%20the%20XCD%20Velocity%20Stack%20for%20Aprilia%20RS%20457." target="_blank" class="bg-brand-red hover:bg-brand-crimson text-white font-tech font-bold px-6 py-3 rounded text-sm uppercase tracking-wider flex items-center gap-2 transition shadow-lg shadow-brand-red/40">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Order Aprilia Stack
+                                </a>
+                                <a href="#gains" class="border border-brand-red/40 hover:border-brand-red text-gray-300 hover:text-white px-5 py-3 rounded text-sm font-mono font-semibold transition">
+                                    View Dyno Curve &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex justify-center relative">
+                            <div class="w-full max-w-md aspect-square rounded-2xl bg-gradient-to-tr from-brand-red/20 via-brand-carbon to-brand-titanium p-6 border border-brand-red/40 flex flex-col justify-between relative overflow-hidden clip-tech">
+                                <div class="text-right">
+                                    <span class="font-mono text-5xl font-black text-brand-red/20">#RS457</span>
+                                </div>
+                                <div class="text-center py-8">
+                                    <i class="fa-solid fa-microchip text-7xl text-brand-red mb-4 animate-pulse"></i>
+                                    <h4 class="font-tech text-2xl font-extrabold text-white">DUAL-VELOCITY BELLMOUTH</h4>
+                                    <p class="font-mono text-xs text-brand-red mt-1">AERO-ACOUSTIC CALCULATED</p>
+                                </div>
+                                <div class="border-t border-brand-red/20 pt-3 flex justify-between font-mono text-xs text-gray-400">
+                                    <span>PLUG & PLAY FIT</span>
+                                    <span class="text-emerald-400 font-bold">IN STOCK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2: HONDA CBR 250R -->
+                    <div class="slide-item w-full flex-shrink-0 p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- HUGE UNMISTAKABLE BIKE BADGE -->
+                            <div class="inline-flex items-center gap-3 bg-red-600 text-white px-4 py-2 rounded-md font-tech font-black text-lg lg:text-xl tracking-wider shadow-lg shadow-red-600/50">
+                                <i class="fa-solid fa-motorcycle"></i> HONDA CBR 250R
+                            </div>
+                            
+                            <h3 class="font-tech text-3xl sm:text-5xl font-extrabold uppercase text-white leading-tight">
+                                DOMINATE THE HIGHWAY. <br><span class="text-brand-red">+24.2 KM/H TOP SPEED GAIN.</span>
+                            </h3>
+
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                The legendary quarter-liter single holds massive untapped potential. The XCD stack expands top-end overrev hold by 1,200 RPM while dramatically sharpening mid-corner roll-on throttle responses.
+                            </p>
+
+                            <!-- STAGE PERFORMANCE STATS GRID -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STOCK STACK ONLY</span>
+                                    <strong class="text-emerald-400 text-base font-bold">+3.6 WHP</strong>
+                                    <span class="text-gray-500 block text-[10px]">Pure Mechanical</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STAGE 2 FULL TUNED</span>
+                                    <strong class="text-brand-red text-base font-bold">+6.2 WHP</strong>
+                                    <span class="text-gray-500 block text-[10px]">Full Air Flow Optimization</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30 col-span-2 sm:col-span-1">
+                                    <span class="text-gray-400 block text-[10px]">GPS TOP SPEED</span>
+                                    <strong class="text-white text-base font-bold">189.4 km/h</strong>
+                                    <span class="text-gray-500 block text-[10px]">+24.2 km/h proven</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap gap-4">
+                                <a href="https://wa.me/919741523704?text=Hi!%20I%20want%20to%20order%20the%20XCD%20Velocity%20Stack%20for%20Honda%20CBR%20250R." target="_blank" class="bg-brand-red hover:bg-brand-crimson text-white font-tech font-bold px-6 py-3 rounded text-sm uppercase tracking-wider flex items-center gap-2 transition shadow-lg shadow-brand-red/40">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Order CBR 250R Stack
+                                </a>
+                                <a href="#gains" class="border border-brand-red/40 hover:border-brand-red text-gray-300 hover:text-white px-5 py-3 rounded text-sm font-mono font-semibold transition">
+                                    View Dyno Curve &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex justify-center relative">
+                            <div class="w-full max-w-md aspect-square rounded-2xl bg-gradient-to-tr from-brand-red/20 via-brand-carbon to-brand-titanium p-6 border border-brand-red/40 flex flex-col justify-between relative overflow-hidden clip-tech">
+                                <div class="text-right">
+                                    <span class="font-mono text-5xl font-black text-brand-red/20">#CBR250</span>
+                                </div>
+                                <div class="text-center py-8">
+                                    <i class="fa-solid fa-gauge text-7xl text-brand-red mb-4 animate-pulse"></i>
+                                    <h4 class="font-tech text-2xl font-extrabold text-white">HIGH-VELOCITY CONE</h4>
+                                    <p class="font-mono text-xs text-brand-red mt-1">LAMINAR FLOW OPTIMIZED</p>
+                                </div>
+                                <div class="border-t border-brand-red/20 pt-3 flex justify-between font-mono text-xs text-gray-400">
+                                    <span>OEM AIRBOX MATCH</span>
+                                    <span class="text-emerald-400 font-bold">IN STOCK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 3: HARLEY-DAVIDSON X440 -->
+                    <div class="slide-item w-full flex-shrink-0 p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- HUGE UNMISTAKABLE BIKE BADGE -->
+                            <div class="inline-flex items-center gap-3 bg-amber-600 text-white px-4 py-2 rounded-md font-tech font-black text-lg lg:text-xl tracking-wider shadow-lg shadow-amber-600/50">
+                                <i class="fa-solid fa-bolt"></i> HARLEY-DAVIDSON X440
+                            </div>
+                            
+                            <h3 class="font-tech text-3xl sm:text-5xl font-extrabold uppercase text-white leading-tight">
+                                MASSIVE MIDRANGE TORQUE. <br><span class="text-brand-red">+7.6 NM TUNED PULL.</span>
+                            </h3>
+
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Transform the single-cylinder rumble into a relentless wave of midrange torque. Smooth out throttle hesitancy between 2,500 and 5,000 RPM for instant highway overtaking.
+                            </p>
+
+                            <!-- STAGE PERFORMANCE STATS GRID -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STOCK STACK ONLY</span>
+                                    <strong class="text-emerald-400 text-base font-bold">+4.8 Nm</strong>
+                                    <span class="text-gray-500 block text-[10px]">Midrange Punch</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STAGE 2 FULL TUNED</span>
+                                    <strong class="text-brand-red text-base font-bold">+7.6 Nm</strong>
+                                    <span class="text-gray-500 block text-[10px]">Stack + Dyno Map</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30 col-span-2 sm:col-span-1">
+                                    <span class="text-gray-400 block text-[10px]">AIRFLOW VELOCITY</span>
+                                    <strong class="text-white text-base font-bold">+16.4%</strong>
+                                    <span class="text-gray-500 block text-[10px]">CFM Bench Tested</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap gap-4">
+                                <a href="https://wa.me/919741523704?text=Hi!%20I%20want%20to%20order%20the%20XCD%20Velocity%20Stack%20for%20Harley%20X440." target="_blank" class="bg-brand-red hover:bg-brand-crimson text-white font-tech font-bold px-6 py-3 rounded text-sm uppercase tracking-wider flex items-center gap-2 transition shadow-lg shadow-brand-red/40">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Order Harley X440 Stack
+                                </a>
+                                <a href="#gains" class="border border-brand-red/40 hover:border-brand-red text-gray-300 hover:text-white px-5 py-3 rounded text-sm font-mono font-semibold transition">
+                                    View Dyno Curve &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex justify-center relative">
+                            <div class="w-full max-w-md aspect-square rounded-2xl bg-gradient-to-tr from-brand-red/20 via-brand-carbon to-brand-titanium p-6 border border-brand-red/40 flex flex-col justify-between relative overflow-hidden clip-tech">
+                                <div class="text-right">
+                                    <span class="font-mono text-5xl font-black text-brand-red/20">#X440</span>
+                                </div>
+                                <div class="text-center py-8">
+                                    <i class="fa-solid fa-[#ff1e38] fa-compress text-7xl text-brand-red mb-4 animate-pulse"></i>
+                                    <h4 class="font-tech text-2xl font-extrabold text-white">TORQUE-INTENSIVE FUNNEL</h4>
+                                    <p class="font-mono text-xs text-brand-red mt-1">ACOUSTICALLY TUNED</p>
+                                </div>
+                                <div class="border-t border-brand-red/20 pt-3 flex justify-between font-mono text-xs text-gray-400">
+                                    <span>DIRECT FLANGE BOLT</span>
+                                    <span class="text-emerald-400 font-bold">IN STOCK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 4: KTM DUKE 390 GEN 2 BS6 -->
+                    <div class="slide-item w-full flex-shrink-0 p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- HUGE UNMISTAKABLE BIKE BADGE -->
+                            <div class="inline-flex items-center gap-3 bg-orange-600 text-white px-4 py-2 rounded-md font-tech font-black text-lg lg:text-xl tracking-wider shadow-lg shadow-orange-600/50">
+                                <i class="fa-solid fa-fire"></i> KTM DUKE 390 (GEN 2 BS6)
+                            </div>
+                            
+                            <h3 class="font-tech text-3xl sm:text-5xl font-extrabold uppercase text-white leading-tight">
+                                RACE-SPEC OVERREV HOLD. <br><span class="text-brand-red">+7.1 WHP AT 10,200 RPM.</span>
+                            </h3>
+
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Eliminate the dreaded BS6 top-end power cliff. The XCD Duke 390 Stack delivers razor-sharp throttle response out of tight corners and holds maximum horsepower all the way to the rev limiter.
+                            </p>
+
+                            <!-- STAGE PERFORMANCE STATS GRID -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STOCK STACK ONLY</span>
+                                    <strong class="text-emerald-400 text-base font-bold">+3.8 WHP</strong>
+                                    <span class="text-gray-500 block text-[10px]">Zero Deflection</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30">
+                                    <span class="text-gray-400 block text-[10px]">STAGE 2 FULL TUNED</span>
+                                    <strong class="text-brand-red text-base font-bold">+7.1 WHP</strong>
+                                    <span class="text-gray-500 block text-[10px]">Maximum Track Spec</span>
+                                </div>
+                                <div class="bg-brand-carbon/90 p-3 rounded border border-brand-red/30 col-span-2 sm:col-span-1">
+                                    <span class="text-gray-400 block text-[10px]">OVER-REV HOLD</span>
+                                    <strong class="text-white text-base font-bold">10,200 RPM</strong>
+                                    <span class="text-gray-500 block text-[10px]">Zero Power Drop</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap gap-4">
+                                <a href="https://wa.me/919741523704?text=Hi!%20I%20want%20to%20order%20the%20XCD%20Velocity%20Stack%20for%20KTM%20Duke%20390." target="_blank" class="bg-brand-red hover:bg-brand-crimson text-white font-tech font-bold px-6 py-3 rounded text-sm uppercase tracking-wider flex items-center gap-2 transition shadow-lg shadow-brand-red/40">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Order Duke 390 Stack
+                                </a>
+                                <a href="#gains" class="border border-brand-red/40 hover:border-brand-red text-gray-300 hover:text-white px-5 py-3 rounded text-sm font-mono font-semibold transition">
+                                    View Dyno Curve &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex justify-center relative">
+                            <div class="w-full max-w-md aspect-square rounded-2xl bg-gradient-to-tr from-brand-red/20 via-brand-carbon to-brand-titanium p-6 border border-brand-red/40 flex flex-col justify-between relative overflow-hidden clip-tech">
+                                <div class="text-right">
+                                    <span class="font-mono text-5xl font-black text-brand-red/20">#DUKE390</span>
+                                </div>
+                                <div class="text-center py-8">
+                                    <i class="fa-solid fa-tachometer-alt text-7xl text-brand-red mb-4 animate-pulse"></i>
+                                    <h4 class="font-tech text-2xl font-extrabold text-white">RESONANT HIGH-RPM FUNNEL</h4>
+                                    <p class="font-mono text-xs text-brand-red mt-1">CARBON COMPOSITE</p>
+                                </div>
+                                <div class="border-t border-brand-red/20 pt-3 flex justify-between font-mono text-xs text-gray-400">
+                                    <span>RACE READY</span>
+                                    <span class="text-emerald-400 font-bold">IN STOCK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SLIDER NAVIGATION DOTS / INDICATORS -->
+                <div class="bg-brand-carbon p-4 border-t border-brand-red/20 flex justify-center items-center gap-3">
+                    <button class="slide-dot w-3 h-3 rounded-full bg-brand-red transition-all" onclick="goToSlide(0)"></button>
+                    <button class="slide-dot w-3 h-3 rounded-full bg-gray-600 transition-all" onclick="goToSlide(1)"></button>
+                    <button class="slide-dot w-3 h-3 rounded-full bg-gray-600 transition-all" onclick="goToSlide(2)"></button>
+                    <button class="slide-dot w-3 h-3 rounded-full bg-gray-600 transition-all" onclick="goToSlide(3)"></button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BIG BOLD EYE-CATCHING BANNER TAGLINE -->
+    <section class="py-12 bg-gradient-to-r from-brand-red via-brand-crimson to-brand-darkRed text-white text-center shadow-2xl relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 grid-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 relative z-10 space-y-3">
+            <span class="font-mono text-xs font-bold tracking-widest text-black bg-white/90 px-3 py-1 rounded">RACE-SPEC ADRENALINE AT 1/4TH THE IMPORT PRICE</span>
+            <h2 class="font-tech text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-none text-white drop-shadow-lg">
+                ENGINEERED TO OBLITERATE OEM CHOKE.
+            </h2>
+            <p class="font-sans text-lg sm:text-xl font-semibold text-white/90 max-w-3xl mx-auto">
+                No dyno excuses. No marketing gimmick. Just pure hydro-acoustic physics designed for maximum wheel horsepower.
+            </p>
+        </div>
+    </section>
+
+    <!-- STAGE-WISE PERFORMANCE & DYNO DATA -->
+    <section id="gains" class="py-16 bg-brand-carbon relative border-b border-brand-red/20">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase">// SCIENTIFIC VALIDATION</span>
+                <h2 class="font-tech text-4xl lg:text-5xl font-extrabold text-white mt-2">STAGE-WISE PERFORMANCE BREAKDOWN</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-2">Real dyno telemetry comparing OEM factory setup against XCD Velocity Stack upgrades.</p>
+            </div>
+
+            <!-- COMPARATIVE CARDS GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- STAGE 0: BASELINE -->
+                <div class="glass-panel p-6 rounded-2xl border border-gray-800 space-y-4 relative">
+                    <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                        <span class="font-mono text-xs text-gray-500 font-bold">STAGE 0</span>
+                        <span class="bg-gray-800 text-gray-300 text-[10px] font-mono px-2 py-0.5 rounded">OEM FACTORY</span>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white">CHOKED OEM AIRBOX</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Factory rubber stacks prioritize noise emission regulations over engine efficiency, creating severe air turbulence inside the intake plenum.
+                    </p>
+                    <ul class="space-y-2 font-mono text-xs text-gray-400 pt-2 border-t border-gray-800/80">
+                        <li class="flex justify-between"><span>Airflow Loss:</span> <strong class="text-red-400">-22.4% CFM</strong></li>
+                        <li class="flex justify-between"><span>Cylinder Filling:</span> <strong class="text-gray-300">82.1% VE</strong></li>
+                        <li class="flex justify-between"><span>Throttle Hesitancy:</span> <strong class="text-red-400">High Delay</strong></li>
+                    </ul>
+                </div>
+
+                <!-- STAGE 1: XCD STACK ONLY -->
+                <div class="glass-panel p-6 rounded-2xl border border-brand-red/50 space-y-4 relative bg-brand-titanium/40">
+                    <div class="absolute -top-3 right-4 bg-brand-red text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase shadow">
+                        Popular Choice
+                    </div>
+                    <div class="flex justify-between items-center border-b border-brand-red/30 pb-3">
+                        <span class="font-mono text-xs text-brand-red font-bold">STAGE 1</span>
+                        <span class="bg-brand-red/20 text-brand-red border border-brand-red/40 text-[10px] font-mono px-2 py-0.5 rounded">BOLT & PLAY</span>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white">XCD VELOCITY STACK</h3>
+                    <p class="text-gray-300 text-xs leading-relaxed">
+                        100% plug-and-play installation inside factory airbox. Instantly removes intake turbulence and speeds up throttle air velocity.
+                    </p>
+                    <ul class="space-y-2 font-mono text-xs text-gray-300 pt-2 border-t border-brand-red/20">
+                        <li class="flex justify-between"><span>Power Gain:</span> <strong class="text-emerald-400 font-bold">+3.8 to +4.8 WHP</strong></li>
+                        <li class="flex justify-between"><span>Torque Gain:</span> <strong class="text-emerald-400 font-bold">+4.2 Nm Midrange</strong></li>
+                        <li class="flex justify-between"><span>ECU Remap Needed?</span> <strong class="text-emerald-400 font-bold">NO (Auto-Adapts)</strong></li>
+                    </ul>
+                </div>
+
+                <!-- STAGE 2: FULL TUNED PERFORMANCE -->
+                <div class="glass-panel p-6 rounded-2xl border-2 border-brand-red space-y-4 relative bg-gradient-to-b from-brand-red/20 to-brand-carbon shadow-xl shadow-brand-red/20">
+                    <div class="flex justify-between items-center border-b border-brand-red/40 pb-3">
+                        <span class="font-mono text-xs text-white font-bold">STAGE 2</span>
+                        <span class="bg-brand-red text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">MAX RACE SPEC</span>
+                    </div>
+                    <h3 class="font-tech text-2xl font-extrabold text-white">STACK + FILTER + ECU</h3>
+                    <p class="text-gray-200 text-xs leading-relaxed">
+                        Full atmospheric optimization. Unlocks maximum potential, high RPM overrev, and aggressive acceleration across the complete tachometer curve.
+                    </p>
+                    <ul class="space-y-2 font-mono text-xs text-gray-200 pt-2 border-t border-brand-red/30">
+                        <li class="flex justify-between"><span>Peak Horsepower:</span> <strong class="text-white font-bold text-sm text-glow-red">+6.2 to +7.8 WHP</strong></li>
+                        <li class="flex justify-between"><span>Top Speed Delta:</span> <strong class="text-white font-bold">+18 to +24.2 KM/H</strong></li>
+                        <li class="flex justify-between"><span>100-160 km/h:</span> <strong class="text-white font-bold">-1.53s Shaved</strong></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE HELMHOLTZ RESONANCE TUNER -->
+    <section id="tuner" class="py-16 bg-brand-titanium/60 relative border-b border-brand-red/20 grid-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase">// INTERACTIVE FREQUENCY CALCULATOR</span>
+                    <h2 class="font-tech text-3xl sm:text-4xl font-extrabold text-white">HELMHOLTZ RESONANCE ACOUSTIC SIMULATOR</h2>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Adjust rpm and intake runner length below to calculate real-time pressure acoustic resonance wave spikes inside the intake bellmouth.
+                    </p>
+
+                    <div class="bg-brand-carbon p-6 rounded-xl border border-brand-red/30 space-y-6">
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-2">
+                                <span class="text-gray-400">TARGET ENGINE RPM:</span>
+                                <strong id="rpm-val" class="text-brand-red text-sm">8,500 RPM</strong>
+                            </div>
+                            <input id="rpm-slider" type="range" min="3000" max="11500" step="250" value="8500" class="w-full accent-brand-red cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-2">
+                                <span class="text-gray-400">STACK TRUMPET TAPER ANGLE:</span>
+                                <strong id="angle-val" class="text-brand-red text-sm">11.5° OPTIMAL</strong>
+                            </div>
+                            <input id="angle-slider" type="range" min="5" max="22" step="0.5" value="11.5" class="w-full accent-brand-red cursor-pointer">
+                        </div>
+
+                        <div class="pt-2 border-t border-brand-red/20 grid grid-cols-2 gap-4 font-mono text-xs">
+                            <div class="bg-brand-titanium p-3 rounded">
+                                <span class="text-gray-400 block text-[10px]">ACOUSTIC FREQ:</span>
+                                <strong id="freq-out" class="text-white text-base">283.3 Hz</strong>
+                            </div>
+                            <div class="bg-brand-titanium p-3 rounded">
+                                <span class="text-gray-400 block text-[10px]">CALCULATED BOOST:</span>
+                                <strong id="boost-out" class="text-emerald-400 text-base">+6.84% AIR VOL</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-brand-carbon p-6 rounded-2xl border border-brand-red/30 flex flex-col justify-between h-96 relative">
+                    <div class="flex justify-between items-center font-mono text-xs">
+                        <span class="text-gray-400"><i class="fa-solid fa-wave-square text-brand-red mr-1"></i> LIVE ACOUSTIC PRESSURE WAVE LAB</span>
+                        <span class="text-brand-red font-bold animate-pulse">● 100 Hz SAMPLING</span>
+                    </div>
+
+                    <!-- CANVAS FOR FREQUENCY WAVE -->
+                    <canvas id="waveCanvas" class="w-full h-64 bg-brand-carbonLight rounded border border-brand-red/20 my-2"></canvas>
+
+                    <div class="flex justify-between items-center text-[11px] font-mono text-gray-400">
+                        <span>LAMINAR FLOW PRESERVATION: <strong class="text-white">99.2%</strong></span>
+                        <span>VACUUM PRESSURE: <strong class="text-brand-red">-35.4 kPa</strong></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE 100 Hz GPS TELEMETRY BENCH SECTION -->
+    <section id="telemetry" class="py-16 bg-brand-carbon relative border-b border-brand-red/20">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase">// TRACK TELEMETRY</span>
+                <h2 class="font-tech text-4xl font-extrabold text-white mt-1">SATELLITE ACCELERATION TELEMETRY</h2>
+                <p class="text-gray-400 text-sm mt-2">Tested on 100 Hz high-precision GPS telemetry loggers at Madras International Circuit.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-mono">
+                
+                <div class="glass-panel p-5 rounded-xl border border-brand-red/30">
+                    <span class="text-gray-400 text-xs block">0-100 KM/H TIMED</span>
+                    <div class="text-3xl font-extrabold text-white my-2">6.88s</div>
+                    <span class="text-emerald-400 text-xs"><i class="fa-solid fa-arrow-down mr-1"></i> -1.53s vs Factory OEM</span>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl border border-brand-red/30">
+                    <span class="text-gray-400 text-xs block">400M QUARTER MILE</span>
+                    <div class="text-3xl font-extrabold text-white my-2">14.12s</div>
+                    <span class="text-emerald-400 text-xs"><i class="fa-solid fa-bolt mr-1"></i> +8.4 km/h Trap Speed</span>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl border border-brand-red/30">
+                    <span class="text-gray-400 text-xs block">AIR INTAKE TEMP DROP</span>
+                    <div class="text-3xl font-extrabold text-white my-2">-4.2 °C</div>
+                    <span class="text-emerald-400 text-xs"><i class="fa-solid fa-snowflake mr-1"></i> Cooler Dense Air Charge</span>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl border border-brand-red/30">
+                    <span class="text-gray-400 text-xs block">VACUUM DEFLECTION</span>
+                    <div class="text-3xl font-extrabold text-white my-2">0.00 mm</div>
+                    <span class="text-brand-red text-xs"><i class="fa-solid fa-shield mr-1"></i> Rigid Carbon Polyolefin</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US PAGE & DIRECT WHATSAPP GATEWAY -->
+    <section id="contact" class="py-16 bg-gradient-to-b from-brand-titanium to-brand-carbon relative border-b border-brand-red/20 grid-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase">// GET IN TOUCH</span>
+                    <h2 class="font-tech text-4xl lg:text-5xl font-black text-white leading-tight">
+                        READY TO TRANSFORM YOUR RIDE?
+                    </h2>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Talk directly with our lead acoustic engineers. We offer instant fitment recommendations, custom dyno map advise, and nationwide fast dispatch.
+                    </p>
+
+                    <!-- DIRECT WHATSAPP BOX -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-brand-carbon to-brand-titanium border border-emerald-500/40 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400 text-2xl">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-tech text-xl font-bold text-white">INSTANT WHATSAPP SUPPORT & ORDERS</h4>
+                                <p class="font-mono text-xs text-gray-400">Average response time: &lt; 5 minutes</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-300 font-sans">
+                            Click below to open a pre-filled WhatsApp message directly to our sales and technical team.
+                        </p>
+                        <a href="https://wa.me/919741523704?text=Hi%20XCD%20Industries!%20I%20am%20interested%20in%20ordering%20a%20Velocity%20Stack.%20My%20motorcycle%20is:" target="_blank" class="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-tech font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-emerald-600/30 text-sm uppercase tracking-wider">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Launch Direct WhatsApp Chat
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DIRECT ORDER EMAIL FORM MODAL / CARD -->
+                <div class="lg:col-span-6 glass-panel p-8 rounded-2xl border border-brand-red/40 space-y-4">
+                    <h3 class="font-tech text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-brand-red"></i> QUICK INQUIRY & RESERVATION
+                    </h3>
+                    <p class="font-mono text-xs text-gray-400">Fill in your bike details to verify exact stack size match.</p>
+
+                    <form id="contact-form" class="space-y-4 font-mono text-xs" onsubmit="event.preventDefault(); showFormSuccess();">
+                        <div>
+                            <label class="block text-gray-300 mb-1">YOUR NAME:</label>
+                            <input type="text" required placeholder="e.g., Alex Rider" class="w-full bg-brand-carbon border border-brand-red/30 rounded p-3 text-white focus:outline-none focus:border-brand-red">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-300 mb-1">PHONE / WHATSAPP:</label>
+                                <input type="tel" required placeholder="+91 9876543210" class="w-full bg-brand-carbon border border-brand-red/30 rounded p-3 text-white focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-1">MOTORCYCLE MODEL:</label>
+                                <select class="w-full bg-brand-carbon border border-brand-red/30 rounded p-3 text-white focus:outline-none focus:border-brand-red">
+                                    <option>Aprilia RS 457</option>
+                                    <option>Honda CBR 250R</option>
+                                    <option>Harley-Davidson X440</option>
+                                    <option>KTM Duke 390 (Gen 2 BS6)</option>
+                                    <option>Other / Custom Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-300 mb-1">ADDITIONAL NOTES / QUESTIONS:</label>
+                            <textarea rows="3" placeholder="State your current air filter setup or ECU remap status..." class="w-full bg-brand-carbon border border-brand-red/30 rounded p-3 text-white focus:outline-none focus:border-brand-red"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-red hover:bg-brand-crimson text-white font-tech font-bold py-3.5 rounded text-sm uppercase tracking-wider transition shadow-lg shadow-brand-red/40 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Submit Technical Request
+                        </button>
+                    </form>
+
+                    <div id="form-success" class="hidden p-4 rounded bg-emerald-950/80 border border-emerald-500 text-emerald-300 font-mono text-xs text-center">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-base mb-1 block"></i>
+                        Thank you! Our technical specialist will reach out within 15 minutes via WhatsApp/Phone.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER WITH PRIVACY POLICY & TERMS MODAL -->
+    <footer class="bg-brand-carbon text-gray-400 font-mono text-xs py-12 px-4 border-t border-brand-red/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-3">
+                <div class="font-tech text-xl font-bold text-white">XCD <span class="text-brand-red">INDUSTRIES</span></div>
+                <p class="text-gray-500 leading-relaxed text-[11px]">
+                    High-performance aero-acoustic velocity stacks calculated, tested, and manufactured for extreme racing conditions.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-3 font-tech">SUPPORTED PLATFORMS</h4>
+                <ul class="space-y-1.5 text-gray-400 text-[11px]">
+                    <li>&gt; Aprilia RS 457 Twin</li>
+                    <li>&gt; Honda CBR 250R Single</li>
+                    <li>&gt; Harley-Davidson X440</li>
+                    <li>&gt; KTM Duke 390 BS6</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-3 font-tech">LEGAL & PRIVACY</h4>
+                <ul class="space-y-1.5 text-gray-400 text-[11px]">
+                    <li><button onclick="openModal('privacy-modal')" class="hover:text-brand-red transition">Privacy Policy</button></li>
+                    <li><button onclick="openModal('terms-modal')" class="hover:text-brand-red transition">Terms of Performance Warranty</button></li>
+                    <li><button onclick="openModal('shipping-modal')" class="hover:text-brand-red transition">Shipping & Return Policy</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-3 font-tech">CONNECT WITH DYNAMICS LAB</h4>
+                <p class="text-gray-400 text-[11px] mb-2">Direct Lab Desk: +91 97415 23704</p>
+                <div class="flex space-x-3 text-base text-brand-red">
+                    <a href="https://wa.me/919741523704" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center text-[10px] text-gray-500">
+            <span>&copy; 2026 XCD INDUSTRIES. ALL RIGHTS RESERVED.</span>
+            <span class="mt-2 sm:mt-0 text-gray-400">ENGINEERED FOR SUPREMACY // ZERO COMPROMISE VELOCITY</span>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP DIRECT FAST BUTTON -->
+    <a href="https://wa.me/919741523704?text=Hi%20XCD%20Industries,%20I%20want%20to%20buy%20a%20Velocity%20Stack!" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl shadow-emerald-500/50 transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- PRIVACY POLICY MODAL -->
+    <div id="privacy-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-brand-carbon border border-brand-red/40 max-w-2xl w-full p-6 rounded-2xl space-y-4 max-h-[80vh] overflow-y-auto font-mono text-xs text-gray-300">
+            <div class="flex justify-between items-center border-b border-brand-red/20 pb-2">
+                <h3 class="font-tech text-xl font-bold text-white">XCD PRIVACY POLICY & TELEMETRY DATA</h3>
+                <button onclick="closeModal('privacy-modal')" class="text-gray-400 hover:text-white text-lg">&times;</button>
+            </div>
+            <p>At XCD Industries, we respect your privacy. All telemetry, orders, and WhatsApp consultations submitted through this site are encrypted and handled exclusively for processing your velocity stack orders.</p>
+            <h4 class="text-white font-bold">1. Data Collected</h4>
+            <p>We collect contact numbers, motorcycle model details, and optional shipping addresses required for dispatching orders.</p>
+            <h4 class="text-white font-bold">2. Telemetry Safeguards</h4>
+            <p>Calculated dynamic wave frequencies processed on our interactive tuners run client-side in JS without storing personal parameters.</p>
+            <div class="text-right pt-2">
+                <button onclick="closeModal('privacy-modal')" class="bg-brand-red text-white font-bold px-4 py-2 rounded">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TERMS MODAL -->
+    <div id="terms-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-brand-carbon border border-brand-red/40 max-w-2xl w-full p-6 rounded-2xl space-y-4 max-h-[80vh] overflow-y-auto font-mono text-xs text-gray-300">
+            <div class="flex justify-between items-center border-b border-brand-red/20 pb-2">
+                <h3 class="font-tech text-xl font-bold text-white">TERMS OF PERFORMANCE WARRANTY</h3>
+                <button onclick="closeModal('terms-modal')" class="text-gray-400 hover:text-white text-lg">&times;</button>
+            </div>
+            <p>All XCD Velocity Stacks are engineered to strict aero-acoustic tolerances. Horsepower and torque gains stated represent verified dyno and satellite telemetry results under controlled laboratory setups.</p>
+            <h4 class="text-white font-bold">Fitment Guarantee</h4>
+            <p>If your stack fails to bolt seamlessly into factory rubber airbox couplers upon arrival, XCD Industries will provide 100% free replacements or full refund.</p>
+            <div class="text-right pt-2">
+                <button onclick="closeModal('terms-modal')" class="bg-brand-red text-white font-bold px-4 py-2 rounded">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SLIDER & INTERACTIVE TUNER LOGIC -->
+    <script>
+        // ----------------------------------------------------
+        // KEYNOTE SLIDER LOGIC (2.8 SECONDS FASTER TRANSITIONS)
+        // ----------------------------------------------------
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-item');
+        const dots = document.querySelectorAll('.slide-dot');
+        const wrapper = document.getElementById('slider-wrapper');
+        const progressBar = document.getElementById('slider-progress');
+        const slideCount = slides.length;
+        const slideIntervalTime = 2800; // Fast 2.8s transition
+        let slideTimer;
+        let progressTimer;
+        let progressPercent = 0;
+
+        function updateSlider() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('bg-brand-red', 'w-6');
+                    dot.classList.remove('bg-gray-600', 'w-3');
+                } else {
+                    dot.classList.remove('bg-brand-red', 'w-6');
+                    dot.classList.add('bg-gray-600', 'w-3');
+                }
+            });
+            resetProgress();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function resetProgress() {
+            clearInterval(progressTimer);
+            progressPercent = 0;
+            progressBar.style.width = '0%';
+            
+            const stepTime = 50; // Update every 50ms
+            const stepIncrement = (stepTime / slideIntervalTime) * 100;
+
+            progressTimer = setInterval(() => {
+                progressPercent += stepIncrement;
+                progressBar.style.width = `${Math.min(progressPercent, 100)}%`;
+                if (progressPercent >= 100) {
+                    clearInterval(progressTimer);
+                }
+            }, stepTime);
+        }
+
+        function startAutoSlide() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(() => {
+                nextSlide();
+            }, slideIntervalTime);
+            resetProgress();
+        }
+
+        document.getElementById('slider-next').addEventListener('click', () => {
+            nextSlide();
+            startAutoSlide();
+        });
+
+        document.getElementById('slider-prev').addEventListener('click', () => {
+            prevSlide();
+            startAutoSlide();
+        });
+
+        // Initialize Slider on Load
+        startAutoSlide();
+
+        // ----------------------------------------------------
+        // HELMHOLTZ RESONANCE INTERACTIVE CANVAS ANIMATION
+        // ----------------------------------------------------
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        const rpmSlider = document.getElementById('rpm-slider');
+        const angleSlider = document.getElementById('angle-slider');
+        const rpmVal = document.getElementById('rpm-val');
+        const angleVal = document.getElementById('angle-val');
+        const freqOut = document.getElementById('freq-out');
+        const boostOut = document.getElementById('boost-out');
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let wavePhase = 0;
+
+        function drawWave() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const rpm = parseFloat(rpmSlider.value);
+            const angle = parseFloat(angleSlider.value);
+            
+            rpmVal.innerText = `${rpm.toLocaleString()} RPM`;
+            angleVal.innerText = `${angle}° OPTIMAL`;
+
+            const calculatedFreq = ((rpm * 2) / 60).toFixed(1);
+            const calculatedBoost = ((rpm / 1000) * (angle / 10) * 0.72).toFixed(2);
+
+            freqOut.innerText = `${calculatedFreq} Hz`;
+            boostOut.innerText = `+${calculatedBoost}% AIR VOL`;
+
+            // Draw Acoustic Sine Wave
+            ctx.beginPath();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#ff1e38';
+
+            const midY = canvas.height / 2;
+            const amplitude = (rpm / 11500) * (canvas.height / 3);
+            const frequency = calculatedFreq / 40;
+
+            for (let x = 0; x < canvas.width; x++) {
+                const y = midY + Math.sin(x * 0.02 * (frequency / 5) + wavePhase) * amplitude;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Draw Secondary Dynamic Wave
+            ctx.beginPath();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            for (let x = 0; x < canvas.width; x++) {
+                const y = midY + Math.cos(x * 0.015 * (frequency / 5) - wavePhase) * (amplitude * 0.6);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            wavePhase += 0.08;
+            requestAnimationFrame(drawWave);
+        }
+
+        rpmSlider.addEventListener('input', () => {});
+        angleSlider.addEventListener('input', () => {});
+        drawWave();
+
+        // ----------------------------------------------------
+        // UTILITY MODAL & FORM FUNCTIONS
+        // ----------------------------------------------------
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showFormSuccess() {
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
