@@ -42,4 +42,17 @@
   </url>
   <url>
     <loc>https://xcdindustries.in/engineering</loc>
-    <lastmod>2026-11
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xcdindustries.in/about</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xcdindustries.in/contact</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>
