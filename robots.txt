@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /index3
+Disallow: /index3.html
+
+Sitemap: https://xcdindustries.in/sitemap.xml
