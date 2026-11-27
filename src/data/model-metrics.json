@@ -1,0 +1,158 @@
+{
+  "V3 Stack for CBR.stl": {
+    "file": "V3 Stack for CBR.stl",
+    "format": "binary",
+    "triangles": 22700,
+    "bytes": 1135084,
+    "min": [
+      -34.5,
+      -35,
+      0
+    ],
+    "max": [
+      34.5,
+      35,
+      54.5
+    ],
+    "size": [
+      69,
+      70,
+      54.5
+    ],
+    "axisRatios": {
+      "x": 1.28,
+      "y": 1.27,
+      "z": 1.01
+    }
+  },
+  "cap v2.stl": {
+    "file": "cap v2.stl",
+    "format": "binary",
+    "triangles": 69636,
+    "bytes": 3481884,
+    "min": [
+      -66.98,
+      -40.9,
+      0
+    ],
+    "max": [
+      66.98,
+      29.5,
+      47.8
+    ],
+    "size": [
+      133.96,
+      70.4,
+      47.8
+    ],
+    "axisRatios": {
+      "x": 1.47,
+      "y": 2.8,
+      "z": 1.9
+    }
+  },
+  "x440 4 2.stl": {
+    "file": "x440 4 2.stl",
+    "format": "binary",
+    "triangles": 16320,
+    "bytes": 816084,
+    "min": [
+      -35,
+      -35,
+      0
+    ],
+    "max": [
+      35,
+      35,
+      52.99
+    ],
+    "size": [
+      70,
+      70,
+      52.99
+    ],
+    "axisRatios": {
+      "x": 1.32,
+      "y": 1.32,
+      "z": 1
+    }
+  },
+  "x440 4 1.stl": {
+    "file": "x440 4 1.stl",
+    "format": "binary",
+    "triangles": 28176,
+    "bytes": 1408884,
+    "min": [
+      -27.3,
+      -32,
+      -18
+    ],
+    "max": [
+      69.89,
+      32,
+      121.27
+    ],
+    "size": [
+      97.19,
+      64,
+      139.27
+    ],
+    "axisRatios": {
+      "x": 2.18,
+      "y": 1.43,
+      "z": 1.52
+    }
+  },
+  "RS457 cylinder 1 stack.stl": {
+    "file": "RS457 cylinder 1 stack.stl",
+    "format": "ascii->binary",
+    "triangles": 7262,
+    "bytes": 363184,
+    "min": [
+      -28.25,
+      -28.25,
+      0
+    ],
+    "max": [
+      28.25,
+      28.25,
+      45.41
+    ],
+    "size": [
+      56.5,
+      56.5,
+      45.41
+    ],
+    "axisRatios": {
+      "x": 1.24,
+      "y": 1.24,
+      "z": 1
+    }
+  },
+  "RS457 cylinder 2 stack.stl": {
+    "file": "RS457 cylinder 2 stack.stl",
+    "format": "ascii->binary",
+    "triangles": 4860,
+    "bytes": 243084,
+    "min": [
+      -29.15,
+      -29.15,
+      0
+    ],
+    "max": [
+      29.15,
+      29.15,
+      59.35
+    ],
+    "size": [
+      58.3,
+      58.3,
+      59.35
+    ],
+    "axisRatios": {
+      "x": 1.02,
+      "y": 1.02,
+      "z": 1
+    }
+  }
+}

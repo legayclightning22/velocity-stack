@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050507] text-[#F5F7FA] selection:bg-[#E10600] selection:text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>TRACTION CONTROL & TFT // XCD INDUSTRIES</title>
+    <meta name="description" content="Slip-ratio traction control and 2.8-inch TFT virtual dashboard.">
+    <meta name="theme-color" content="#E10600">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050507'/%3E%3Cpath d='M14 14 L26 14 L32 26 L38 14 L50 14 L38 32 L50 50 L38 50 L32 38 L26 50 L14 50 L26 32 Z' fill='%23E10600'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carbon: { 950: '#030406', 900: '#050507', 850: '#08090D', 800: '#0C0D12', 700: '#13151D', 600: '#1B1E29' },
+                        racing: { red: '#E10600', bright: '#FF1E1E', crimson: '#6E0000', deep: '#380004' },
+                        titanium: { 900: '#0B0D10', 800: '#151820', 700: '#232733', 400: '#8E95A5', 300: '#A6ADBC' },
+                        stark: '#F5F7FA'
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --red: #E10600;
+            --red-bright: #FF1E1E;
+            --bg: #050507;
+            --card-glass: rgba(12, 13, 18, 0.72);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+        body {
+            background-color: var(--bg);
+            color: #F5F7FA;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Strictly Upright Brand Logo */
+        .brand-logo-text {
+            font-family: 'Syne', sans-serif;
+            font-style: normal !important;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            transform: none !important;
+        }
+        /* Dynamic Background Themes */
+        .theme-command {
+            background: radial-gradient(circle at 50% 18%, rgba(225, 6, 0, 0.22) 0%, rgba(110, 0, 0, 0.08) 35%, transparent 68%),
+                        linear-gradient(180deg, #050507 0%, #08090D 50%, #040406 100%);
+        }
+        .theme-quickshifter {
+            background: radial-gradient(circle at 65% 20%, rgba(255, 59, 0, 0.22) 0%, rgba(255, 184, 0, 0.06) 40%, transparent 70%),
+                        linear-gradient(180deg, #0B0D10 0%, #060709 100%);
+        }
+        .theme-traction {
+            background: radial-gradient(circle at 30% 25%, rgba(0, 229, 255, 0.18) 0%, rgba(225, 6, 0, 0.12) 45%, transparent 70%),
+                        linear-gradient(180deg, #080C12 0%, #040609 100%);
+        }
+        .theme-electronics {
+            background: radial-gradient(circle at 70% 20%, rgba(212, 175, 55, 0.18) 0%, rgba(225, 6, 0, 0.14) 45%, transparent 70%),
+                        linear-gradient(180deg, #0A0908 0%, #050504 100%);
+        }
+        .theme-twinsync {
+            background: radial-gradient(circle at 50% 22%, rgba(255, 42, 85, 0.22) 0%, rgba(225, 6, 0, 0.12) 42%, transparent 70%),
+                        linear-gradient(180deg, #09080D 0%, #040406 100%);
+        }
+        .theme-r38 {
+            background: radial-gradient(circle at 45% 22%, rgba(0, 85, 255, 0.2) 0%, rgba(225, 6, 0, 0.14) 45%, transparent 70%),
+                        linear-gradient(180deg, #070A12 0%, #040509 100%);
+        }
+        .theme-fleet {
+            background: radial-gradient(circle at 50% 25%, rgba(255, 77, 0, 0.2) 0%, rgba(225, 6, 0, 0.12) 45%, transparent 70%),
+                        linear-gradient(180deg, #0C0C0E 0%, #050507 100%);
+        }
+        .theme-blueprint {
+            background: radial-gradient(circle at 60% 22%, rgba(30, 144, 255, 0.18) 0%, rgba(225, 6, 0, 0.12) 45%, transparent 70%),
+                        linear-gradient(180deg, #06090F 0%, #030508 100%);
+        }
+        /* Crosshair Telemetry Grid */
+        .hud-crosshair-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .hud-red-accents {
+            background-image: 
+                radial-gradient(circle, rgba(225,6,0,0.4) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .glass-card {
+            background: rgba(12, 13, 18, 0.74);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(225, 6, 0, 0.45);
+            box-shadow: 0 12px 36px -10px rgba(225, 6, 0, 0.25);
+        }
+        .btn-kinetic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-kinetic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px -6px rgba(225, 6, 0, 0.6);
+        }
+        .btn-kinetic::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -140%;
+            width: 70%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+        .btn-kinetic:hover::after { left: 160%; }
+        @keyframes pulse-live { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.9); } }
+        .live-dot { animation: pulse-live 1.8s infinite; }
+        @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-track { display: flex; width: max-content; animation: marquee-scroll 32s linear infinite; }
+        .marquee-track:hover { animation-play-state: paused; }
+        /* Glowing light orbs */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #232733; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E10600; }
+    </style>
+    
+</head>
+
+<body class="antialiased min-h-screen flex flex-col">
+<!-- Live Telemetry Ticker -->
+<div class="bg-[#090A0E] border-b border-white/10 text-[11px] font-mono tracking-widest text-[#8E95A5] overflow-hidden py-1.5 z-50">
+    <div class="marquee-track flex items-center gap-12 whitespace-nowrap">
+        <span class="flex items-center gap-2 text-white"><span class="w-2 h-2 rounded-full bg-[#E10600] live-dot"></span> BENGALURU DYNAMICS LAB // 48-HOUR DOMESTIC ALLOCATION</span>
+        <span>CONTINUOUS CARBON-FIBER ASA-CF // 0.17 W/m·K THERMAL BARRIER</span>
+        <span>OPTICAL ADAPTIVE QUICKSHIFTER // 85ms → 70ms → 55ms SCALED CUT</span>
+        <span>SLIP-RATIO TRACTION CONTROL // DRY 8.5% · STREET 5.5% · WET 2.8%</span>
+        <span>2.8" SPI TFT COCKPIT DISPLAY // WIRELESS TELEMETRY LINK</span>
+        <span>APRILIA RS 457 ASYMMETRIC DUAL-STACK // 99.4% CYLINDER BALANCE</span>
+        <span>HONDA CBR 250R COANDA HORN // 112 m/s MACH 0.34 INTAKE VELOCITY</span>
+        <span>DIRECT DESK ALLOCATION: +91 97415 23704</span>
+        <span class="flex items-center gap-2 text-white"><span class="w-2 h-2 rounded-full bg-[#E10600] live-dot"></span> BENGALURU DYNAMICS LAB // 48-HOUR DOMESTIC ALLOCATION</span>
+        <span>CONTINUOUS CARBON-FIBER ASA-CF // 0.17 W/m·K THERMAL BARRIER</span>
+        <span>OPTICAL ADAPTIVE QUICKSHIFTER // 85ms → 70ms → 55ms SCALED CUT</span>
+        <span>SLIP-RATIO TRACTION CONTROL // DRY 8.5% · STREET 5.5% · WET 2.8%</span>
+    </div>
+</div>
+
+<!-- Sticky Header -->
+<header class="sticky top-0 z-40 bg-[#06070A]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Upright Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+            <div class="w-8 h-8 rounded bg-[#050507] border border-[#E10600]/80 flex items-center justify-center group-hover:border-[#FF1E1E] transition-colors shadow-[0_0_12px_rgba(225,6,0,0.4)]">
+                <svg class="w-4 h-4" viewBox="0 0 64 64" fill="none">
+                    <path d="M14 14 L26 14 L32 26 L38 14 L50 14 L38 32 L50 50 L38 50 L32 38 L26 50 L14 50 L26 32 Z" fill="#E10600"/>
+                </svg>
+            </div>
+            <div class="flex flex-col">
+                <span class="brand-logo-text text-base sm:text-lg text-white leading-none tracking-tight">XCD <span class="text-[#E10600]">INDUSTRIES</span></span>
+                <span class="font-mono text-[9px] text-[#8E95A5] tracking-[0.26em] uppercase mt-0.5">BENGALURU DYNAMICS LAB</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-wider">
+            <a href="index.html" class="text-[#8E95A5] hover:text-white transition-colors pb-1 border-b-2 border-transparent hover:border-white/30">01 // Command</a>
+            <a href="catalog.html" class="text-[#8E95A5] hover:text-white transition-colors pb-1 border-b-2 border-transparent hover:border-white/30">02 // Fleet Catalog</a>
+            
+            <!-- Induction Platforms Dropdown -->
+            <div class="relative group">
+                <button class="flex items-center gap-1 text-[#8E95A5] hover:text-white transition-colors pb-1 uppercase">
+                    Induction Platforms <svg class="w-3 h-3 text-[#E10600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div class="absolute left-0 top-full pt-2 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 w-72">
+                    <div class="glass-card rounded-lg p-2.5 shadow-2xl border border-white/10 flex flex-col gap-1">
+                        <a href="twinsync-457.html" class="px-3 py-2 rounded hover:bg-white/5 text-white flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold">Aprilia RS 457</div>
+                                <div class="text-[10px] text-[#8E95A5]">TwinSync-36™ Asymmetric</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#E10600]/20 text-[#FF1E1E]">+6.3 WHP</span>
+                        </a>
+                        <a href="aeropulse-r38.html" class="px-3 py-2 rounded hover:bg-white/5 text-white flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold">Honda CBR 250R</div>
+                                <div class="text-[10px] text-[#8E95A5]">AeroPulse R-38™ Coanda</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400">112 m/s</span>
+                        </a>
+                        <a href="x440.html" class="px-3 py-2 rounded hover:bg-white/5 text-white flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold">HD X440 · GT 650 · KTM 390</div>
+                                <div class="text-[10px] text-[#8E95A5]">Multi-Platform Fleet Series</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">+7.6 Nm</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motorsport Electronics Dropdown -->
+            <div class="relative group">
+                <button class="flex items-center gap-1 text-[#8E95A5] hover:text-white transition-colors pb-1 uppercase">
+                    Electronics Suite <svg class="w-3 h-3 text-[#E10600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div class="absolute left-0 top-full pt-2 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 w-80">
+                    <div class="glass-card rounded-lg p-2.5 shadow-2xl border border-white/10 flex flex-col gap-1">
+                        <a href="quickshifter.html" class="px-3 py-2 rounded hover:bg-white/5 text-white flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold">Optical Adaptive Quickshifter</div>
+                                <div class="text-[10px] text-[#8E95A5]">Stage 1 // 55ms Scaled Cut</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400">4-Way XY</span>
+                        </a>
+                        <a href="traction-control.html" class="px-3 py-2 rounded hover:bg-white/5 text-white flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold">Slip-Ratio Traction Control</div>
+                                <div class="text-[10px] text-[#8E95A5]">Stage 2 // 3-Mode Slip Vector</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-400">λ Logic</span>
+                        </a>
+                        <a href="electronics-package.html" class="px-3 py-2 rounded hover:bg-white/5 text-white flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold">Apex OS™ Cockpit Suite</div>
+                                <div class="text-[10px] text-[#8E95A5]">2.8" SPI TFT + Wireless Link</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#E10600]/20 text-[#FF1E1E]">FULL SUITE</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="engineering.html" class="text-[#8E95A5] hover:text-white transition-colors pb-1 border-b-2 border-transparent hover:border-white/30">03 // Engineering</a>
+            <a href="about.html" class="text-[#8E95A5] hover:text-white transition-colors pb-1 border-b-2 border-transparent hover:border-white/30">04 // Lab Manifesto</a>
+        </nav>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center gap-3">
+            <a href="contact.html" class="inline-flex items-center gap-2 bg-[#E10600] hover:bg-[#FF1E1E] text-white font-mono text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded btn-kinetic">
+                <span>Configure Bike</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <button id="mobile-toggle-btn" aria-label="Toggle Navigation" class="lg:hidden p-2 rounded border border-white/15 text-white hover:border-[#E10600] transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-nav-panel" class="fixed inset-0 z-50 hidden">
+    <div id="mobile-nav-backdrop" class="absolute inset-0 bg-black/85 backdrop-blur-md"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-[#0A0B10] border-l border-white/10 p-6 flex flex-col justify-between overflow-y-auto">
+        <div>
+            <div class="flex items-center justify-between pb-6 border-b border-white/10">
+                <span class="brand-logo-text text-sm text-white">XCD NAVIGATION</span>
+                <button id="mobile-nav-close" aria-label="Close Navigation" class="p-2 text-[#8E95A5] hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="mt-6 flex flex-col gap-2 font-mono text-xs uppercase tracking-wider">
+                <a href="index.html" class="px-3 py-2.5 rounded hover:bg-white/5 text-white">01 // Command Index</a>
+                <a href="catalog.html" class="px-3 py-2.5 rounded hover:bg-white/5 text-white">02 // Fleet Catalog</a>
+                
+                <div class="px-3 pt-4 pb-1 text-[10px] text-[#E10600] font-bold">Induction Platforms</div>
+                <a href="twinsync-457.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">Aprilia RS 457 TwinSync-36™</a>
+                <a href="aeropulse-r38.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">Honda CBR 250R AeroPulse R-38™</a>
+                <a href="x440.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">HD X440 · GT 650 · KTM 390</a>
+                
+                <div class="px-3 pt-4 pb-1 text-[10px] text-[#E10600] font-bold">Motorsport Electronics</div>
+                <a href="quickshifter.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">Optical Adaptive Quickshifter</a>
+                <a href="traction-control.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">Slip-Ratio Traction Control</a>
+                <a href="electronics-package.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">Apex OS™ Cockpit Suite</a>
+                
+                <div class="px-3 pt-4 pb-1 text-[10px] text-[#E10600] font-bold">Metrology & Origin</div>
+                <a href="engineering.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">03 // Engineering Lab</a>
+                <a href="about.html" class="px-3 py-2 rounded hover:bg-white/5 text-[#8E95A5] hover:text-white">04 // Lab Manifesto</a>
+            </div>
+        </div>
+        <div class="pt-6 border-t border-white/10 space-y-3">
+            <a href="contact.html" class="w-full flex items-center justify-center gap-2 bg-[#E10600] text-white font-mono text-xs font-bold uppercase py-3.5 rounded btn-kinetic">
+                Configure Bike Allocation
+            </a>
+            <div class="text-center font-mono text-[10px] text-[#8E95A5]">+91 97415 23704 // Bengaluru, India</div>
+        </div>
+    </div>
+</div>
+<main class="theme-traction flex-grow relative">
+<div class="hud-crosshair-grid py-16 lg:py-24 border-b border-white/10 relative overflow-hidden">
+    <div class="ambient-orb w-[500px] h-[500px] -top-24 -left-24 bg-[radial-gradient(circle,rgba(0,229,255,0.2)_0%,rgba(225,6,0,0.1)_50%,transparent_75%)] animate-pulse"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-4">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 live-dot"></span>
+            STAGE 2 RIDER AID // XCD-TC
+        </div>
+        <h1 class="brand-logo-text text-4xl sm:text-6xl text-white tracking-tight">Slip-Ratio Traction Control</h1>
+        <p class="mt-4 text-[#A6ADBC] text-base sm:text-lg max-w-2xl leading-relaxed font-sans">
+            Continuous real-time front and rear wheel velocity comparison (&lambda; = (v_r - v_f)/v_f &times; 100%) with lean-angle-aware intervention to prevent highsides and maximize corner-exit drive.
+        </p>
+
+        <!-- 3 Selectable Surface Maps -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl border-l-2 border-[#E10600]">
+                <div class="font-mono text-xs text-[#FF1E1E] font-bold mb-1">MAP 01 // DRY TRACK</div>
+                <div class="text-2xl font-bold font-display text-white">8.5% Slip Threshold</div>
+                <p class="text-xs sm:text-sm text-[#8E95A5] mt-2 font-sans">
+                    Allows controlled tire deformation and forward drive slip on warm track slicks or high-grip asphalt. Maximum corner-exit propulsion.
+                </p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border-l-2 border-cyan-400">
+                <div class="font-mono text-xs text-cyan-400 font-bold mb-1">MAP 02 // STREET SPORT</div>
+                <div class="text-2xl font-bold font-display text-white">5.5% Slip Threshold</div>
+                <p class="text-xs sm:text-sm text-[#8E95A5] mt-2 font-sans">
+                    Balanced intervention envelope for aggressive canyon carving and unpredictable public tarmac. Catches loose gravel slides instantly.
+                </p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border-l-2 border-blue-400">
+                <div class="font-mono text-xs text-blue-400 font-bold mb-1">MAP 03 // WET / RAIN</div>
+                <div class="text-2xl font-bold font-display text-white">2.8% Slip Threshold</div>
+                <p class="text-xs sm:text-sm text-[#8E95A5] mt-2 font-sans">
+                    Ultra-sensitive slip detection. Initiates gentle spark retarding at the first micro-break in standing water, ensuring total stability.
+                </p>
+            </div>
+        </div>
+
+        <!-- Interactive Virtual 2.8" SPI TFT Dashboard -->
+        <div class="mt-12 glass-card p-6 sm:p-8 rounded-2xl border border-cyan-500/30 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Virtual TFT Screen Mockup -->
+                <div class="lg:col-span-5 bg-[#030406] border-2 border-white/20 rounded-2xl p-5 shadow-[0_0_30px_rgba(0,229,255,0.15)] font-mono">
+                    <div class="flex items-center justify-between pb-3 border-b border-white/10 text-xs">
+                        <span class="text-[#E10600] font-bold">XCD APEX OS</span>
+                        <span id="tft-mode-badge" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 text-[10px]">TRACK DRY</span>
+                    </div>
+
+                    <!-- RPM Bar -->
+                    <div class="mt-4">
+                        <div class="flex justify-between text-[10px] text-[#8E95A5] mb-1">
+                            <span>RPM x1000</span>
+                            <span id="tft-rpm" class="text-white font-bold">9,400</span>
+                        </div>
+                        <div class="w-full h-3 rounded bg-white/10 overflow-hidden flex">
+                            <div id="tft-rpm-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-[#E10600] w-[75%] transition-all duration-150"></div>
+                        </div>
+                    </div>
+
+                    <!-- Big Speed & Slip Vector -->
+                    <div class="mt-6 grid grid-cols-2 gap-4 text-center">
+                        <div class="p-3 rounded-lg bg-white/5 border border-white/10">
+                            <div class="text-[10px] text-[#8E95A5]">WHEEL SLIP &lambda;</div>
+                            <div id="tft-slip-val" class="text-3xl font-bold font-display text-cyan-400 mt-1">4.2%</div>
+                            <div class="text-[9px] text-emerald-400 mt-0.5">WITHIN GRIP ENVELOPE</div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-white/5 border border-white/10">
+                            <div class="text-[10px] text-[#8E95A5]">GEAR</div>
+                            <div class="text-3xl font-bold font-display text-white mt-1">4</div>
+                            <div class="text-[9px] text-[#8E95A5] mt-0.5">QS ARMED</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Controls -->
+                <div class="lg:col-span-7 space-y-5 font-mono text-xs">
+                    <div>
+                        <div class="text-[#8E95A5] uppercase mb-2">Select Live Traction Map:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setTCMap('DRY', 8.5)" id="btn-map-dry" class="px-4 py-2 rounded bg-cyan-500 text-black font-bold">TRACK DRY (8.5%)</button>
+                            <button onclick="setTCMap('STREET', 5.5)" id="btn-map-st" class="px-4 py-2 rounded bg-white/5 text-[#8E95A5] hover:text-white border border-white/10">STREET SPORT (5.5%)</button>
+                            <button onclick="setTCMap('WET', 2.8)" id="btn-map-wet" class="px-4 py-2 rounded bg-white/5 text-[#8E95A5] hover:text-white border border-white/10">WET / RAIN (2.8%)</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>SIMULATE REAR WHEEL SLIP:</span>
+                            <span id="slip-control-val" class="text-cyan-400 font-bold">4.2%</span>
+                        </div>
+                        <input type="range" id="slip-slider" min="0" max="15" step="0.1" value="4.2" class="w-full accent-cyan-400 cursor-pointer">
+                    </div>
+
+                    <div id="tc-intervention-banner" class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs">
+                        STATUS: Traction nominal. Forward acceleration uninterrupted.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-4">
+            <a href="contact.html?package=traction_control" class="bg-[#E10600] hover:bg-[#FF1E1E] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg btn-kinetic">
+                Allocate Stage 2 Traction Control &rarr;
+            </a>
+            <a href="electronics-package.html" class="bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-lg transition-colors">
+                Explore Complete Apex OS™ Suite
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentThreshold = 8.5;
+function setTCMap(name, thresh) {
+    currentThreshold = thresh;
+    document.getElementById('tft-mode-badge').textContent = 'TRACK ' + name;
+    ['dry', 'st', 'wet'].forEach(k => {
+        const btn = document.getElementById('btn-map-' + k);
+        const isActive = (k === 'dry' && name === 'DRY') || (k === 'st' && name === 'STREET') || (k === 'wet' && name === 'WET');
+        btn.className = isActive ? 'px-4 py-2 rounded bg-cyan-500 text-black font-bold' : 'px-4 py-2 rounded bg-white/5 text-[#8E95A5] hover:text-white border border-white/10';
+    });
+    updateSlip();
+}
+
+function updateSlip() {
+    const val = parseFloat(document.getElementById('slip-slider').value);
+    document.getElementById('slip-control-val').textContent = val.toFixed(1) + '%';
+    document.getElementById('tft-slip-val').textContent = val.toFixed(1) + '%';
+
+    const banner = document.getElementById('tc-intervention-banner');
+    if (val > currentThreshold) {
+        banner.className = 'p-3 rounded-lg bg-[#E10600]/20 border border-[#E10600] text-[#FF1E1E] text-xs font-bold';
+        banner.textContent = `INTERVENTION ACTIVE: Slip (${val.toFixed(1)}%) exceeded threshold (${currentThreshold}%). Soft timing retard modulated.`;
+    } else {
+        banner.className = 'p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs';
+        banner.textContent = 'STATUS: Traction nominal. Forward acceleration uninterrupted.';
+    }
+}
+document.getElementById('slip-slider')?.addEventListener('input', updateSlip);
+</script>
+</main>
+<!-- Sticky Mobile Bottom Conversion Bar -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#06070A]/95 backdrop-blur-lg border-t border-white/10 p-3 px-4 flex items-center justify-between gap-3 shadow-[0_-8px_20px_rgba(0,0,0,0.6)]">
+    <div class="flex flex-col">
+        <span class="text-xs font-bold text-white font-display">XCD ALLOCATION DESK</span>
+        <span class="text-[10px] font-mono text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span> BATCH 03 READY // 48H</span>
+    </div>
+    <div class="flex items-center gap-2">
+        <a href="https://wa.me/919741523704?text=Hello%20XCD%20Industries,%20I%20would%20like%20to%20allocate%20a%20build" target="_blank" class="p-2.5 rounded bg-white/10 hover:bg-white/20 text-white font-mono text-xs">
+            WhatsApp
+        </a>
+        <a href="contact.html" class="bg-[#E10600] text-white font-mono text-xs font-bold uppercase px-4 py-2.5 rounded btn-kinetic">
+            Configure &rarr;
+        </a>
+    </div>
+</div>
+
+<!-- Main Footer -->
+<footer class="mt-auto border-t border-white/10 bg-[#040407] relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+            <!-- Col 1: Brand Info -->
+            <div class="lg:col-span-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded bg-[#050507] border border-[#E10600] flex items-center justify-center">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 64 64" fill="none">
+                            <path d="M14 14 L26 14 L32 26 L38 14 L50 14 L38 32 L50 50 L38 50 L32 38 L26 50 L14 50 L26 32 Z" fill="#E10600"/>
+                        </svg>
+                    </div>
+                    <span class="brand-logo-text text-base text-white">XCD <span class="text-[#E10600]">INDUSTRIES</span></span>
+                </div>
+                <p class="mt-4 text-xs sm:text-sm text-[#8E95A5] leading-relaxed max-w-sm">
+                    Computational induction architecture and motorsport rider aids engineered in Bengaluru, Karnataka, India. Continuous-fiber ASA-CF velocity stacks and Apex OS™ dual-node electronics dispatched in 48 hours domestic.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-[10px] text-[#8E95A5]">
+                    <span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-white">BENGALURU LAB</span>
+                    <span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 48H DISPATCH</span>
+                    <span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-white">DYNO &amp; CIRCUIT TESTED</span>
+                </div>
+            </div>
+
+            <!-- Col 2: Induction Platforms -->
+            <div>
+                <div class="font-mono text-xs uppercase tracking-widest text-white mb-4 flex items-center gap-1.5">
+                    <span class="w-1 h-3 bg-[#E10600] rounded"></span> Induction
+                </div>
+                <ul class="space-y-2.5 text-xs text-[#8E95A5] font-mono">
+                    <li><a href="twinsync-457.html" class="hover:text-white transition-colors">Aprilia RS 457 TwinSync-36™</a></li>
+                    <li><a href="aeropulse-r38.html" class="hover:text-white transition-colors">Honda CBR 250R AeroPulse R-38™</a></li>
+                    <li><a href="x440.html" class="hover:text-white transition-colors">HD X440 Torque Runner</a></li>
+                    <li><a href="x440.html" class="hover:text-white transition-colors">RE GT 650 AeroTwin-650</a></li>
+                    <li><a href="x440.html" class="hover:text-white transition-colors">KTM 390 HyperPulse-390</a></li>
+                    <li><a href="catalog.html" class="text-[#FF1E1E] hover:underline">Full Fleet Registry &rarr;</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Electronics Suite -->
+            <div>
+                <div class="font-mono text-xs uppercase tracking-widest text-white mb-4 flex items-center gap-1.5">
+                    <span class="w-1 h-3 bg-[#E10600] rounded"></span> Electronics
+                </div>
+                <ul class="space-y-2.5 text-xs text-[#8E95A5] font-mono">
+                    <li><a href="quickshifter.html" class="hover:text-white transition-colors">Adaptive Quickshifter (Stage 1)</a></li>
+                    <li><a href="traction-control.html" class="hover:text-white transition-colors">Slip-Ratio Traction Control</a></li>
+                    <li><a href="electronics-package.html" class="hover:text-white transition-colors">2.8" Cockpit TFT Telemetry</a></li>
+                    <li><a href="electronics-package.html" class="hover:text-white transition-colors">Apex OS™ Dual-Node Package</a></li>
+                    <li><a href="engineering.html" class="hover:text-white transition-colors">Galvanic &amp; Flyback Safety</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Direct Allocation Desk -->
+            <div>
+                <div class="font-mono text-xs uppercase tracking-widest text-white mb-4 flex items-center gap-1.5">
+                    <span class="w-1 h-3 bg-[#E10600] rounded"></span> Direct Desk
+                </div>
+                <ul class="space-y-2.5 text-xs text-[#8E95A5] font-mono">
+                    <li><a href="tel:+919741523704" class="hover:text-[#FF1E1E] transition-colors">+91 97415 23704</a></li>
+                    <li><a href="https://wa.me/919741523704" target="_blank" class="text-emerald-400 hover:underline">WhatsApp Direct Allocation</a></li>
+                    <li><a href="mailto:orders@xcdindustries.in" class="hover:text-[#FF1E1E] transition-colors">orders@xcdindustries.in</a></li>
+                    <li><a href="about.html" class="hover:text-white transition-colors">Founder: Hemendra C. M.</a></li>
+                    <li><a href="contact.html" class="inline-block mt-2 bg-[#E10600] text-white px-3.5 py-1.5 rounded font-bold hover:bg-[#FF1E1E]">Launch Configurator &rarr;</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8E95A5]">
+            <div>&copy; 2026 XCD INDUSTRIES // BENGALURU, KARNATAKA, INDIA. ALL RIGHTS RESERVED.</div>
+            <div class="flex items-center gap-4">
+                <span>TESTED AT KARI · COASTT · VELOCITY</span>
+                <span class="text-[#E10600] font-bold">PROJECT TOMBSTONE HALO</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Shared JavaScript (Drawer + GSAP + ScrollTrigger) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+    // Mobile Drawer Navigation
+    (function() {
+        const toggleBtn = document.getElementById('mobile-toggle-btn');
+        const closeBtn = document.getElementById('mobile-nav-close');
+        const drawer = document.getElementById('mobile-nav-panel');
+        const backdrop = document.getElementById('mobile-nav-backdrop');
+        if (toggleBtn && drawer) {
+            const toggle = (show) => {
+                drawer.classList.toggle('hidden', !show);
+                document.body.style.overflow = show ? 'hidden' : '';
+            };
+            toggleBtn.addEventListener('click', () => toggle(true));
+            closeBtn?.addEventListener('click', () => toggle(false));
+            backdrop?.addEventListener('click', () => toggle(false));
+        }
+    })();
+
+    // GSAP ScrollTrigger Motion
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.reveal').forEach((el) => {
+            gsap.fromTo(el, { opacity: 0, y: 28 }, {
+                opacity: 1, y: 0, duration: 0.75, ease: 'power3.out',
+                scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+            });
+        });
+    }
+</script>
+</body>
+</html>

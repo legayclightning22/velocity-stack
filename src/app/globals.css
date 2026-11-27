@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carbon: #060709;
+  --color-carbon-2: #0D0F14;
+  --color-gunmetal: #14171F;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-titanium: #F3F4F6;
+  --color-alloy: #8B92A0;
+  --color-red: #E11D2E;
+  --color-red-dark: #DC2626;
+
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #060709;
+    color: #F3F4F6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #060709;
+    color: #F3F4F6;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.014) 0px,
+        rgba(255, 255, 255, 0.014) 2px,
+        transparent 2px,
+        transparent 6px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.01) 0px,
+        rgba(255, 255, 255, 0.01) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+  }
+
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
+  ::selection {
+    background-color: #E11D2E;
+    color: #F3F4F6;
+  }
+}
+
+.font-display-xcd {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.hairline-border {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline-r {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline-l {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle fixed micro-grain overlay */
+.xcd-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Preloader instant skip when sessionStorage flag already set */
+html.xcd-loaded #xcd-preloader {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #xcd-preloader {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
